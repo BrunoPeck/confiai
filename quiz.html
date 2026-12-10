@@ -21,7 +21,7 @@
 .al{border:3px solid var(--red);border-radius:16px;padding:15px 17px;margin-bottom:24px}.ft{font-size:16px;color:var(--mute);margin:24px 0 0}
 @media(prefers-reduced-motion:reduce){.ini .sem i{animation:none!important;background:var(--c)}.pb i{transition:none}}
 </style></head><body><main id="q"></main>
-<script src="config.js"></script><script src="funil.js"></script>
+<script src="config.js"></script><script src="pixel.js"></script><script src="funil.js"></script>
 <script>{
 const F=Funil('quiz'),el=document.getElementById('q'),R={};let i=-1;
 const G={
@@ -42,7 +42,7 @@ function put(h){el.innerHTML=h;scrollTo(0,0);const t=el.querySelector('h1,h2');i
 const bt=()=>'<button class="txt" data-b>Voltar</button>';
 function ini(){put(`<section class="ini">${F.logo}<span class="sem" aria-hidden="true"><i></i><i></i><i></i></span><h1>Qual golpe tem mais chance de enganar você?</h1><p>Responda 7 perguntas rápidas. Você recebe três cuidados para o seu caso, de graça e sem cadastro.</p><button class="cta" data-n>Começar o teste</button></section>`)}
 function per(){const p=P[i];put(bar()+`<section class="b">${p.q?`<h2>Você recebeu isto. O que acha?</h2><div class="msg"><span class="from">${p.de}</span>${p.m}</div><button class="op" data-c="1">É golpe</button><button class="op" data-c="0">Parece verdade</button>`:`<h2>${p.t}</h2>`+p.o.map(o=>`<button class="op" data-o="${o[0]}">${o[1]}</button>`).join('')}${bt()}</section>`)}
-function fim(){const g=G[R.onde],pa=R.quem==='pais',n=Object.values(AC).filter(Boolean).length;
+function fim(){verOferta('quiz');const g=G[R.onde],pa=R.quem==='pais',n=Object.values(AC).filter(Boolean).length;
  const aj={fam:'Nem sempre essa pessoa vai poder responder na hora. O ConfiAI pode ser a segunda opinião.',net:'Pesquisar ajuda, mas leva tempo, e há sites falsos na busca. O ConfiAI olha a própria mensagem com você.',so:'Uma segunda opinião antes de pagar pode evitar um prejuízo.',nem:'É para esses momentos que o ConfiAI existe.'}[R.ajuda];
  put(`<div class="top">${F.logo}</div><section class="res">${F.sem('y')}<h1>${g.t}</h1><p>${pa?'É o que merece mais atenção para quem você quer proteger, pelo que respondeu. ':'É o que merece mais atenção no seu caso, pelo que você respondeu. '}${g.p}</p></section>
  <section class="b"><p><b>No teste, você reconheceu ${n} de 2 golpes.</b> ${n===2?'Muito bem. Difícil é lembrar disso na hora da correria.':'Não é falta de atenção. Essas mensagens são feitas para enganar.'}</p>

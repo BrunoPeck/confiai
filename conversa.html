@@ -18,7 +18,7 @@ body{background:#b9d6e6}#c{max-width:560px;height:100vh;height:100dvh;margin:aut
 #r button{min-height:54px;padding:9px 16px;border:2px solid var(--sign);border-radius:27px;background:#fff;color:var(--sign);font-weight:700;line-height:1.2}#r button.p{background:var(--sign);color:#fff}
 @media(prefers-reduced-motion:reduce){.m,.ty i{animation:none}}
 </style></head><body><main id="c"><div class="hd"><span class="av" id="av"></span><div><b>ConfiAI</b><small>Assistente virtual</small></div></div><div id="l" role="log" aria-live="polite" aria-label="Conversa"></div><div id="r" aria-label="Escolha sua resposta"></div></main>
-<script src="config.js"></script><script src="funil.js"></script>
+<script src="config.js"></script><script src="pixel.js"></script><script src="funil.js"></script>
 <script>{
 const F=Funil('conversa'),L=document.getElementById('l'),R=document.getElementById('r'),S={};document.getElementById('av').innerHTML=F.logo;
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,z=ms=>new Promise(r=>setTimeout(r,ms));
@@ -32,6 +32,7 @@ const G={
  banco:{m:'Compra aprovada de R$ 1.890,00. Não reconhece? Ligue agora para a central: 0800 000 0000.',c:'r',v:'Parece golpe',r:'Não ligue para esse número.',w:['Usa um susto para você agir rápido.','O telefone veio na própria mensagem.','Não mostra o final do seu cartão.'],d:'Ligue para o número que está no seu cartão.'},
  taxa:{m:'Sua encomenda está parada. Pague a taxa de R$ 38,90 para evitar a devolução: entrega-liberar.example',c:'y',v:'Desconfie',r:'Não pague por esse link.',w:['Taxa existe, mas é muito usada em golpes.','O link não é de uma transportadora conhecida.','Não traz o código da encomenda.'],d:'Abra o site oficial e digite seu código de rastreio.'}};
 async function oferta(){
+ verOferta('conversa');
  await diz('São <b>10 consultas por R$ 27</b>. Dá R$ 2,70 cada uma.',{c:'of',h:`<div class="offer"><h3>10 consultas ConfiAI</h3><div class="val"><small>R$</small>27</div><ul><li>Pagamento único, sem assinatura</li><li>As consultas não vencem</li><li>Print, link ou mensagem</li><li>7 dias para desistir</li></ul><button class="cta" data-buy>Quero minhas consultas</button></div>`},'O preço continua o mesmo amanhã. Quer tirar alguma dúvida antes?');
  await menu()}
 const D={baixar:['Preciso baixar algo?','Não. Abre pelo link, no próprio celular. Você entra com o e-mail da compra e os 4 últimos números do celular. Sem senha.'],

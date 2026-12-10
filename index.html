@@ -108,7 +108,7 @@ details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:7
 <main id="m"></main>
 <nav aria-label="Menu"><button data-go="home">Conferir</button><button data-go="hist">Consultas</button><button data-go="help">Ajuda</button></nav>
 </div>
-<script src="config.js"></script>
+<script src="config.js"></script><script src="pixel.js"></script>
 <script>{
 const CFG=window.CONFIAI||{},esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const G={get(k,d){try{return JSON.parse(localStorage.getItem('confiai.'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('confiai.'+k,JSON.stringify(v))}catch(e){}}};
@@ -173,7 +173,7 @@ sale(){S.sell=true;S.wide=true;Q.i=0;Q.n=0;show(`<section class="x hero2"><div c
 <section class="x faq2"><h2>Antes de decidir</h2><details><summary>Preciso baixar aplicativo?</summary><p>Não. Abre pelo link, no próprio celular. Se quiser, deixe um atalho na tela inicial.</p></details><details><summary>Preciso criar senha?</summary><p>Não. Você entra com o e-mail da compra e os 4 últimos números do seu celular.</p></details><details><summary>Ele acerta sempre?</summary><p>Não, e ninguém sério pode prometer isso. Ele mostra os sinais que encontrou para ajudar você a decidir. Na dúvida, não pague.</p></details><details><summary>O que acontece com o meu print?</summary><p>Ele é enviado para a inteligência artificial fazer a conferência, e o ConfiAI não guarda uma cópia. Mesmo assim, cubra senhas e números de cartão antes de enviar.</p></details><details><summary>Posso comprar para meus pais?</summary><p>Pode. Compre com o seu e-mail e abra o acesso no celular deles.</p></details></section>
 <footer class="x ft">${CFG.rodape?`<p>${CFG.rodape}</p>`:""}<p>Os anúncios e as mensagens desta página são exemplos criados para demonstração. O ConfiAI ajuda a decidir, mas pode errar.</p></footer>
 <div class="buy" id="buy"><button class="cta" data-act="buy">10 consultas por R$&nbsp;27</button></div>`);
- const b=document.getElementById('buy');if(S.io)S.io.disconnect();S.io=new IntersectionObserver(e=>{for(const t of e)S.vis[t.target.className]=t.isIntersecting;b.classList.toggle('on',!Object.values(S.vis).some(Boolean))});S.vis={};S.io.observe(document.querySelector('#c1'));S.io.observe(document.querySelector('.of .p'))},
+ const b=document.getElementById('buy');if(S.io)S.io.disconnect();S.io=new IntersectionObserver(e=>{for(const t of e)S.vis[t.target.className]=t.isIntersecting;if(S.vis.p)verOferta('pagina');b.classList.toggle('on',!Object.values(S.vis).some(Boolean))});S.vis={};S.io.observe(document.querySelector('#c1'));S.io.observe(document.querySelector('.of .p'))},
 res(){const e=S.cur;show(`<div class="hero ${e.c}">${sem(e.c)}<h1>${esc(e.v)}</h1><p>${esc(e.r)}</p></div>
 <button class="alt" data-act="say">Ouvir a resposta</button><h2 style="margin-top:22px">Por que achamos isso</h2><ul class="why">${e.w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
 <h2>O que fazer agora</h2><ol class="do">${e.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
