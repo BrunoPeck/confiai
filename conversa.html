@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conversa com o ConfiAI</title>
+<meta name="claude:search" content="Conversa guiada com o assistente virtual do ConfiAI, em balões de mensagem e botões de resposta. A pessoa vê um exemplo de golpe, tira dúvidas e conhece a oferta de 10 consultas.">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#06192b"><link rel="icon" href="icone.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800;900&family=Red+Hat+Text:wght@400;600;700&display=swap"><link rel="stylesheet" href="funil.css">
+<style>
+body{background:#b9d6e6}#c{max-width:560px;height:100vh;height:100dvh;margin:auto;display:flex;flex-direction:column;background:#dcebf3}
+.hd{background:var(--deep);color:#fff;padding:11px 16px;display:flex;gap:13px;align-items:center}.hd .av{width:48px;height:48px;border-radius:50%;background:var(--sign);display:grid;place-items:center;flex:none;font-size:0}.hd .av .logo{font-size:0;gap:0}.hd .av svg{width:26px;height:31px}.hd b{display:block;font-size:20px;line-height:1.2}.hd small{font-size:16px;color:#b9d6e6}
+#l{flex:1;overflow-y:auto;padding:18px 14px 10px;display:flex;flex-direction:column;gap:9px;overscroll-behavior:contain}#l>:first-child{margin-top:auto}
+.m{flex:none;max-width:87%;padding:11px 15px;border-radius:5px 18px 18px 18px;background:#fff;align-self:flex-start;box-shadow:0 1px 2px #0b223322;animation:in .2s}.m.eu{align-self:flex-end;background:#0b5a94;color:#fff;border-radius:18px 5px 18px 18px}
+.m.ex{border:2px dashed #7d9db0}.m.ex small{display:block;font-size:16px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.m.rs{padding:0;overflow:hidden;width:87%}.rs header{color:#fff;background:var(--red);padding:14px 16px}.rs header.y{background:var(--yel);color:var(--ink)}.rs h3{font-size:26px;margin:10px 0 2px}.rs ul{margin:0;padding:12px 16px 14px 34px}.rs li{padding:3px 0}
+.m.of{padding:0;width:94%;max-width:94%;background:none;box-shadow:none}.of h3{font-size:25px}
+.ty{display:flex;gap:6px;padding:17px}.ty i{width:9px;height:9px;border-radius:50%;background:#7d9db0;animation:p 1s infinite}.ty i:nth-child(2){animation-delay:.15s}.ty i:nth-child(3){animation-delay:.3s}
+@keyframes p{50%{transform:translateY(-5px)}}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+#r{background:#fff;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));display:grid;gap:9px;min-height:78px;box-shadow:0 -4px 18px #0b22331c}#r:empty::before{content:"Aguarde a resposta";color:var(--mute);align-self:center;text-align:center;font-size:17px}
+#r button{min-height:54px;padding:9px 16px;border:2px solid var(--sign);border-radius:27px;background:#fff;color:var(--sign);font-weight:700;line-height:1.2}#r button.p{background:var(--sign);color:#fff}
+@media(prefers-reduced-motion:reduce){.m,.ty i{animation:none}}
+</style></head><body><main id="c"><div class="hd"><span class="av" id="av"></span><div><b>ConfiAI</b><small>Assistente virtual</small></div></div><div id="l" role="log" aria-live="polite" aria-label="Conversa"></div><div id="r" aria-label="Escolha sua resposta"></div></main>
+<script src="config.js"></script><script src="funil.js"></script>
+<script>{
+const F=Funil('conversa'),L=document.getElementById('l'),R=document.getElementById('r'),S={};document.getElementById('av').innerHTML=F.logo;
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,z=ms=>new Promise(r=>setTimeout(r,ms));
+const fim=()=>{L.scrollTop=L.scrollHeight};
+function add(h,c=''){const d=document.createElement('div');d.className='m '+c;d.innerHTML=h;L.append(d);fim();return d}
+async function diz(...ms){for(const m of ms){const t=add('<i></i><i></i><i></i>','ty');t.setAttribute('aria-hidden','true');await z(calmo?150:Math.min(1700,550+(m.h||m).length*11));t.remove();add(m.h||m,m.c||'');await z(m.c?2200:calmo?50:260)}}
+function ops(a){return new Promise(ok=>{R.innerHTML='';a.forEach(([v,t,p])=>{const b=document.createElement('button');b.textContent=t;if(p)b.className='p';b.onclick=()=>{R.innerHTML='';add(t,'eu');ok(v)};R.append(b)});fim()})}
+const G={
+ num:{m:'Oi, mãe! Meu celular quebrou, esse é meu número novo. Consegue pagar uma conta pra mim hoje? Amanhã te devolvo.',c:'r',v:'Parece golpe',r:'Não mande dinheiro por esse número.',w:['Número novo e pedido de dinheiro juntos.','Não diz o nome de ninguém.','Tem pressa: precisa ser hoje.'],d:'Ligue para o número antigo do seu filho ou filha.'},
+ loja:{m:'QUEIMA TOTAL! Geladeira de R$ 3.299 por R$ 399. Só hoje, últimas 7 unidades. Pagamento só no Pix.',c:'r',v:'Parece golpe',r:'Não compre e não faça o Pix.',w:['Preço quase 90% abaixo do normal.','“Só hoje” serve para apressar você.','Só aceita Pix, mais difícil de recuperar.'],d:'Digite você mesmo o endereço de uma loja que conhece.'},
+ banco:{m:'Compra aprovada de R$ 1.890,00. Não reconhece? Ligue agora para a central: 0800 000 0000.',c:'r',v:'Parece golpe',r:'Não ligue para esse número.',w:['Usa um susto para você agir rápido.','O telefone veio na própria mensagem.','Não mostra o final do seu cartão.'],d:'Ligue para o número que está no seu cartão.'},
+ taxa:{m:'Sua encomenda está parada. Pague a taxa de R$ 38,90 para evitar a devolução: entrega-liberar.example',c:'y',v:'Desconfie',r:'Não pague por esse link.',w:['Taxa existe, mas é muito usada em golpes.','O link não é de uma transportadora conhecida.','Não traz o código da encomenda.'],d:'Abra o site oficial e digite seu código de rastreio.'}};
+async function oferta(){
+ await diz('São <b>10 consultas por R$ 27</b>. Dá R$ 2,70 cada uma.',{c:'of',h:`<div class="offer"><h3>10 consultas ConfiAI</h3><div class="val"><small>R$</small>27</div><ul><li>Pagamento único, sem assinatura</li><li>As consultas não vencem</li><li>Print, link ou mensagem</li><li>7 dias para desistir</li></ul><button class="cta" data-buy>Quero minhas consultas</button></div>`},'O preço continua o mesmo amanhã. Quer tirar alguma dúvida antes?');
+ await menu()}
+const D={baixar:['Preciso baixar algo?','Não. Abre pelo link, no próprio celular. Você entra com o e-mail da compra e os 4 últimos números do celular. Sem senha.'],
+ acerta:['Ele acerta sempre?','Não, e ninguém sério pode prometer isso. Ele mostra os sinais que encontrou para ajudar você a decidir. Na dúvida, não pague.'],
+ print:['O que fazem com meu print?','Ele vai para a inteligência artificial fazer a conferência. O ConfiAI não guarda uma cópia. Mesmo assim, cubra senhas e números de cartão.'],
+ gostar:['E se eu não gostar?','Você tem 7 dias para pedir o dinheiro de volta.']};
+async function menu(){for(;;){const v=await ops([['buy','Quero minhas consultas',1],['duv','Tenho uma dúvida'],['nao','Agora não']]);
+ if(v==='buy'){await compra();if(F.aberto())return}
+ else if(v==='duv'){await diz('Claro. Qual é a dúvida?');const k=await ops(Object.entries(D).map(([k,x])=>[k,x[0]]));await diz(D[k][1],'Ficou mais claro?')}
+ else{await diz('Sem problema. Leve três regras de graça:','<b>1.</b> Pediu pressa e dinheiro? Pare.<br><b>2.</b> Parente com número novo? Ligue para o antigo.<br><b>3.</b> O banco chamou? Desligue e ligue para o número do cartão.','Se mudar de ideia, é só voltar aqui.');const w=await ops([['v','Voltar à oferta',1],['s','Ver a página completa']]);if(w==='s'){location.href='./'+location.search;return}await oferta();return}}}
+async function compra(){if(F.aberto()){await diz('Ótimo. Vou abrir a página de pagamento da Cakto.');F.comprar()}else await diz('As vendas ainda não abriram. Nenhum pagamento é cobrado por enquanto.')}
+L.addEventListener('click',e=>{if(e.target.closest('[data-buy]')&&!F.comprar()&&!S.av){S.av=1;add('As vendas ainda não abriram. Nenhum pagamento é cobrado por enquanto.')}});
+(async()=>{
+ await diz('Oi! Eu sou o assistente virtual do ConfiAI.','Ajudo você a perceber um golpe <b>antes</b> de clicar ou pagar.','Posso mostrar como funciona? Leva um minuto.');
+ if(await ops([['s','Pode mostrar',1],['g','E como sei que isto não é golpe?']])==='g')await diz('Boa pergunta. Desconfiar é o certo.','Nesta conversa eu não peço senha, código, documento nem dados do banco. Você só toca nas respostas e pode sair quando quiser.','Vamos a um exemplo?');
+ await diz('O que mais preocupa você?');
+ const g=G[await ops([['num','Parente com número novo'],['loja','Oferta barata demais'],['banco','Aviso do banco'],['taxa','Taxa de encomenda']])];
+ await diz('Imagine que chegou isto no seu celular:',{c:'ex',h:`<small>Exemplo de mensagem</small>${g.m}`},'O que você acha?');
+ const a=await ops([['g','Acho que é golpe'],['v','Parece verdade'],['n','Não sei dizer']]);
+ await diz(a==='g'?'Bom olho! Veja o que o ConfiAI mostraria:':'Muita gente ficaria na dúvida. Veja o que o ConfiAI mostraria:',{c:'rs',h:`<header class="${g.c}">${F.sem(g.c)}<h3>${g.v}</h3>${g.r}</header><ul>${g.w.map(x=>`<li>${x}</li>`).join('')}</ul>`},`E diria o que fazer: ${g.d.charAt(0).toLowerCase()+g.d.slice(1)}`,'Com calma, fica fácil de ver. O problema é que o golpe chega na hora da correria.','Quem você quer proteger?');
+ const q=await ops([['eu','Eu mesmo ou eu mesma'],['pais','Meus pais ou um parente'],['t','Toda a família']]);
+ await diz(q==='pais'?'Que cuidado bonito. Você compra com o seu e-mail e abre o acesso no celular deles.':q==='t'?'Boa ideia. As 10 consultas podem ser usadas por quem precisar em casa.':'Ótimo. É como ter uma segunda opinião antes de pagar.','Vocês já passaram por um golpe?');
+ const k=await ops([['s','Sim, perdemos dinheiro'],['q','Quase caímos'],['n','Ainda não']]);
+ await diz(...(k==='s'?['Sinto muito. A culpa é de quem enganou, não de quem confiou.','Se foi há pouco tempo, ligue já para o banco pelo número do cartão. Se foi Pix, peça o <b>MED</b>, o pedido de devolução por golpe.']:k==='q'?['Ainda bem que pararam a tempo. É essa pausa que o ConfiAI ajuda a fazer.']:['Que bom. O melhor momento para se proteger é antes.']),'Funciona assim: você manda o print, o link ou a mensagem. Em instantes, aparece o sinal vermelho, amarelo ou verde, com o motivo.');
+ await oferta();
+})();
+}</script></body></html>

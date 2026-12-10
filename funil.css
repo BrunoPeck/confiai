@@ -1,0 +1,18 @@
+/* VOICE: calma e direta, para quem tem mais de 45 anos · IDEA: o semáforo · PICTURE: sinal grande que acende
+   COLOUR E TYPE: azul profundo, gelo e verde-água; vermelho, amarelo e verde só no sinal; Red Hat · LAYOUT: uma decisão por tela */
+:root{color-scheme:light;--ink:#0b2233;--mute:#48606f;--line:#bfd2de;--ice:#dcedf7;--sign:#0b5a94;--deep:#06192b;--aqua:#35d6c6;--red:#c4161c;--yel:#ffc917;--grn:#0a7437}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ice);color:var(--ink);font:19px/1.45 "Red Hat Text","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.cta,.logo,.val{font-family:"Red Hat Display","Red Hat Text",Arial,sans-serif}
+h1,h2,h3{line-height:1.08;font-weight:900;letter-spacing:-.02em;text-wrap:balance;margin:0 0 14px;outline:0}p{margin:0 0 14px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:4px solid #39a9e8;outline-offset:3px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:22px;color:#fff}.logo svg{width:32px;height:38px;flex:none}
+.cta{display:block;width:100%;min-height:66px;padding:12px 20px;border:0;border-radius:16px;background:linear-gradient(180deg,#8ff5e6,var(--aqua));color:#04222f;font-weight:800;font-size:21px;line-height:1.15;box-shadow:0 12px 30px #1fc7b840}
+.txt{background:none;border:0;min-height:48px;padding:8px 0;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.msg{background:var(--ice);border-radius:4px 18px 18px 18px;padding:15px 17px;margin:0 0 16px}.from{display:block;font-weight:700;font-size:16px;color:var(--mute);margin-bottom:6px}
+.sem{display:inline-flex;gap:8px;background:var(--ink);padding:9px 11px;border-radius:16px}.sem i{width:28px;height:28px;border-radius:50%;background:#34495a}
+.sem.r i:nth-child(1){background:#ff3b30}.sem.y i:nth-child(2){background:#ffd02e}.sem.g i:nth-child(3){background:#2fd06c}
+.offer{background:var(--deep);color:#fff;border-radius:24px;padding:26px 22px}.offer ul{list-style:none;padding:0;margin:14px 0 18px}.offer li{padding:7px 0 7px 32px;position:relative}.offer li::before{content:"✓";position:absolute;left:0;font-weight:900;color:#6eeadb}
+.val{font-size:84px;line-height:.95;font-weight:900;letter-spacing:-.05em;white-space:nowrap}.val small{font-size:28px;letter-spacing:0;vertical-align:top;position:relative;top:12px;margin-right:6px}
+.offer .s{font-size:16px;color:#c3dbe9;margin:14px 0 0}
+.soon{background:#fff;color:var(--ink);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:17px}
