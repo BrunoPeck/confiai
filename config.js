@@ -1,2 +1,2 @@
 // vendas: só mudar para true depois de testar a IA de verdade e reativar a oferta na Cakto.
-window.CONFIAI = { api: "https://confiai.brunopeckdelima.workers.dev", vendas: false, checkout: "https://pay.cakto.com.br/wrxd92c", rodape: "Começar Digital · CNPJ 47.940.445/0001-15 · brunopeckdelima@gmail.com · <a href=\"termos.html\">Termos de uso</a> · <a href=\"privacidade.html\">Privacidade</a>", pixel: "1176866654836303" };
+window.CONFIAI = { api: "https://confiai.brunopeckdelima.workers.dev", vendas: true, checkout: "https://pay.cakto.com.br/wrxd92c", rodape: "Começar Digital · CNPJ 47.940.445/0001-15 · brunopeckdelima@gmail.com · <a href=\"termos.html\">Termos de uso</a> · <a href=\"privacidade.html\">Privacidade</a>", pixel: "1176866654836303" };
