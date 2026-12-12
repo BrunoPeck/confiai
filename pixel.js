@@ -17,4 +17,4 @@
   fbq("init", C.pixel);
   medir("PageView");
 })();
-window.verOferta = (pagina) => medir("ViewContent", { content_name: "ConfiAI - 10 consultas", content_category: pagina, value: 27, currency: "BRL" });
+window.verOferta = (pagina, nome = "ConfiAI - 10 consultas", valor = 27) => medir("ViewContent", { content_name: nome, content_category: pagina, value: valor, currency: "BRL" });

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Teste do golpe</title>
-<meta name="claude:search" content="Quiz de sete perguntas do ConfiAI. A pessoa testa se reconhece mensagens de golpe, vê qual golpe merece mais atenção e conhece a oferta de 10 consultas.">
+<meta name="claude:search" content="Quiz de sete perguntas do ConfiAI. A pessoa testa se reconhece mensagens de golpe, vê qual golpe merece mais atenção e conhece a oferta de 3 consultas.">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#06192b"><link rel="icon" href="icone.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800;900&family=Red+Hat+Text:wght@400;600;700&display=swap"><link rel="stylesheet" href="funil.css">
 <style>
@@ -23,7 +23,7 @@
 </style></head><body><main id="q"></main>
 <script src="config.js"></script><script src="pixel.js"></script><script src="funil.js"></script>
 <script>{
-const F=Funil('quiz'),el=document.getElementById('q'),R={};let i=-1;
+const F=Funil('quiz','entrada'),el=document.getElementById('q'),R={};let i=-1;
 const G={
  num:{t:'O golpe do parente com número novo',p:'Ele chega com carinho, conta um problema e pede dinheiro para hoje.',d:['Ligue para o número antigo antes de responder.','Combine uma pergunta secreta com a família.','Confira o nome de quem vai receber o Pix.'],u:'Chegou mensagem de número novo? Tire um print e mande.'},
  loja:{t:'O golpe da loja falsa',p:'Ele usa foto bonita, preço impossível e pressa para você pagar sem olhar.',d:['Digite você mesmo o endereço da loja. Não entre pelo anúncio.','Desconfie quando a loja só aceita Pix.','Procure o nome da loja junto com a palavra “reclamação”.'],u:'Viu uma oferta boa demais? Tire um print e mande.'},
@@ -42,14 +42,14 @@ function put(h){el.innerHTML=h;scrollTo(0,0);const t=el.querySelector('h1,h2');i
 const bt=()=>'<button class="txt" data-b>Voltar</button>';
 function ini(){put(`<section class="ini">${F.logo}<span class="sem" aria-hidden="true"><i></i><i></i><i></i></span><h1>Qual golpe tem mais chance de enganar você?</h1><p>Responda 7 perguntas rápidas. Você recebe três cuidados para o seu caso, de graça e sem cadastro.</p><button class="cta" data-n>Começar o teste</button></section>`)}
 function per(){const p=P[i];put(bar()+`<section class="b">${p.q?`<h2>Você recebeu isto. O que acha?</h2><div class="msg"><span class="from">${p.de}</span>${p.m}</div><button class="op" data-c="1">É golpe</button><button class="op" data-c="0">Parece verdade</button>`:`<h2>${p.t}</h2>`+p.o.map(o=>`<button class="op" data-o="${o[0]}">${o[1]}</button>`).join('')}${bt()}</section>`)}
-function fim(){verOferta('quiz');const g=G[R.onde],pa=R.quem==='pais',n=Object.values(AC).filter(Boolean).length;
+function fim(){verOferta('quiz','ConfiAI - 3 consultas',9.9);const g=G[R.onde],pa=R.quem==='pais',n=Object.values(AC).filter(Boolean).length;
  const aj={fam:'Nem sempre essa pessoa vai poder responder na hora. O ConfiAI pode ser a segunda opinião.',net:'Pesquisar ajuda, mas leva tempo, e há sites falsos na busca. O ConfiAI olha a própria mensagem com você.',so:'Uma segunda opinião antes de pagar pode evitar um prejuízo.',nem:'É para esses momentos que o ConfiAI existe.'}[R.ajuda];
  put(`<div class="top">${F.logo}</div><section class="res">${F.sem('y')}<h1>${g.t}</h1><p>${pa?'É o que merece mais atenção para quem você quer proteger, pelo que respondeu. ':'É o que merece mais atenção no seu caso, pelo que você respondeu. '}${g.p}</p></section>
  <section class="b"><p><b>No teste, você reconheceu ${n} de 2 golpes.</b> ${n===2?'Muito bem. Difícil é lembrar disso na hora da correria.':'Não é falta de atenção. Essas mensagens são feitas para enganar.'}</p>
  ${R.caiu==='sim'?'<div class="al"><b>Se o golpe foi há pouco tempo:</b> ligue agora para o banco, pelo número do cartão. Se foi Pix, peça o MED, o pedido de devolução por golpe.</div>':''}
  <h2>Três cuidados para começar hoje</h2><ol class="tip">${g.d.map(x=>`<li>${x}</li>`).join('')}</ol>
  <h2>E quando bater a dúvida?</h2><p>${g.u} O ConfiAI procura os sinais de golpe e explica o que fazer, em palavras simples.</p><p>${aj}</p>
- <div class="offer"><h2>10 consultas para ${pa?'proteger quem você ama':R.quem==='todos'?'a família conferir antes':'conferir antes de pagar'}</h2><div class="val"><small>R$</small>27</div><ul><li>R$ 2,70 por consulta</li><li>Pagamento único, sem assinatura</li><li>As consultas não vencem</li><li>Funciona no celular, sem baixar nada</li><li>7 dias para desistir</li></ul><button class="cta" data-buy>Quero minhas 10 consultas</button><div id="s" role="status"></div><p class="s">A oferta continua a mesma amanhã. Decida com calma.</p></div>
+ <div class="offer"><h2>3 consultas para ${pa?'proteger quem você ama':R.quem==='todos'?'a família conferir antes':'conferir antes de pagar'}</h2><div class="val"><small>R$</small>9,90</div><ul><li>Para experimentar: R$ 3,30 por consulta</li><li>Pagamento único, sem assinatura</li><li>As consultas não vencem</li><li>Funciona no celular, sem baixar nada</li><li>7 dias para desistir</li></ul><button class="cta" data-buy>Quero minhas 3 consultas</button><div id="s" role="status"></div><p class="s">A oferta continua a mesma amanhã. Decida com calma.</p></div>
  <p class="ft">O teste é educativo e não mede seu risco real. As mensagens são exemplos. O ConfiAI ajuda a decidir, mas pode errar: na dúvida, não pague. ${F.rodape}</p><button class="txt" data-r>Refazer o teste</button></section>`)}
 const AC={};
 function ir(){i++;i<P.length?per():fim()}
